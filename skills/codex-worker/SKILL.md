@@ -1,21 +1,21 @@
 ---
 name: codex-worker
-description: Hand light work to OpenAI's Codex CLI from Claude Code, on the user's ChatGPT plan instead of Claude's quota - image generation, second-opinion code reviews, small read-only questions about a repo, small contained edits. Checks how much Codex usage is left before every job. Use when the user says "ask Codex", "codex review", "second opinion", "generate an image", "make a picture", or when Claude usage is running low and a light task can move.
+description: Hand light work to OpenAI's Codex CLI from Claude Code, on the user's ChatGPT plan instead of Claude's quota - image generation, second-opinion code reviews, small read-only questions about a repo, small contained edits. Reports how much Codex usage is left with every job. Use when the user says "ask Codex", "codex review", "second opinion", "generate an image", "make a picture", or when Claude usage is running low and a light task can move.
 ---
 
 # Codex as a worker
 
 Codex runs as a separate agent on the user's ChatGPT plan. If the `codex-worker` agent is installed, start the job through it (Agent tool, `subagent_type: codex-worker`) with the brief, folder, mode and what to return: the run then shows as an agent in the status bar and its output stays out of your context. Otherwise run the commands below yourself. Claude stays in charge: it writes the brief, runs Codex, checks what comes back and reports to the user. Codex never talks to the user directly.
 
-## 1. Check the login and the usage first, every time
+## 1. Check the login first, every time, and note the usage
 
 ```bash
 codex login status
-codex-usage --min-left 20; echo "codex-usage exit code: $?"
+codex-usage
 ```
 
 - `codex login status` must say the login is ChatGPT, and `CODEX_API_KEY` / `OPENAI_API_KEY` must not be set in the environment (`codex exec` would use the key and bill the API). If it says an API key, or that nobody is logged in, stop and tell the user: a run would bill their API account (or fail). Run it with the same `codex` and environment the worker will use.
-- `codex-usage` exit 0: go ahead. Exit 3: a window has under 20 % left, so do the task yourself or tell the user, naming the window and when it resets. Exit 1: no reading yet; one small task is fine and creates one. Exit 2: wrong arguments.
+- Low usage is never a reason to skip Codex: the plan is paid for, so use it until a window is actually empty. Codex itself refuses a run when a window is used up; only then stop, and tell the user which window and when it resets. `codex-usage` is for reporting, not a gate (`--min-left` exists for scripts that want one).
 - A window shown as "reset since the last reading (assumed unused)" counts as full; usage from another device may have used it since, so treat it as a hint.
 - Lower plans (Plus, Go) have small windows. Prefer one well-briefed run over several small ones.
 - Run `codex-usage` again after the job and mention what is left when it is under 50 %.
