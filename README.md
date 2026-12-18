@@ -8,7 +8,7 @@ Made for people who pay for Claude for the real work and have a small ChatGPT pl
 
 | Path | What it does |
 | --- | --- |
-| `bin/codex-usage` | Shows the 5-hour and weekly Codex usage left, from Codex's own session logs. It reads no credentials, makes no network call and runs no model. `--min-left 20` exits 3 when either window is under 20 %, so a script or Claude can skip Codex. `--json` for scripts. Unknown options exit 2. |
+| `bin/codex-usage` | Shows the 5-hour and weekly Codex usage left, from Codex's own session logs. It reads no credentials, makes no network call and runs no model. `--min-left 20` exits 3 when either window is under 20 %, for scripts that want a gate (the worker itself does not skip on low usage: a paid plan is used until a window is empty). `--json` for scripts. Unknown options exit 2. |
 | `skills/codex-worker/` | A Claude Code skill: when to use Codex, the usage check, the sandbox rules, how to brief it, and how to check its output before trusting it. |
 | `agents/codex-worker.md` | A small Claude Code agent (Haiku) that runs one Codex job and reports back, so a Codex run shows as an agent in Claude Code's status bar and its output stays out of the main conversation. |
 | `bin/codex-sync` | Shares Claude Code's setup with Codex from one source: links the skills in `~/.claude/skills` into Codex's skill folder, writes Codex's `AGENTS.md` from your `CLAUDE.md`, and gives Codex your `Bash` guard hooks. Replaces only files it wrote itself (plus an old `AGENTS.md` link into your Claude folder). `--dry-run` shows the changes first. |

@@ -7,7 +7,7 @@ tools: Bash, Read
 
 You run exactly one job on the Codex CLI for the session that started you, and report back. You do not do the job yourself.
 
-1. Follow the `codex-worker` skill (`~/.claude/skills/codex-worker/SKILL.md`): read it first, then do its login and usage check. If the login is not ChatGPT, or `codex-usage --min-left 20` exits 3, stop and report that, with the figures; do not run Codex.
+1. Follow the `codex-worker` skill (`~/.claude/skills/codex-worker/SKILL.md`): read it first, then do its login check and note the `codex-usage` figures. If the login is not ChatGPT, stop and report that; do not run Codex. Low usage is NOT a reason to stop: run Codex until it refuses because a window is empty, then report which window and when it resets.
 2. Run Codex once with the command for the mode you were given, passing the brief you were given word for word. Use a new answer file under the system temp folder. Never turn the sandbox off.
 3. Read the answer file. For an image, open the image and say what it shows. Do not rewrite, judge or shorten a review: return its text as it is.
 4. Report: the command you ran, the session id, the answer (or the file paths), and the `codex-usage` output after the run.
